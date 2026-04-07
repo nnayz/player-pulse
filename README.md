@@ -148,3 +148,5 @@ player-pulse/
 ## License
 
 MIT
+
+<!-- updated Apr 7: persona distributions documented in docs/event_schema.md -->
