@@ -13,7 +13,7 @@ PERSONA_DISTRIBUTION: dict[PersonaName, float] = {
     "minnow": 0.20,
     "f2p_engaged": 0.40,
     "f2p_casual": 0.20,
-    "churner": 0.10,
+    "churner": 0.10,  # tuned after looking at industry benchmarks
 }
 
 
