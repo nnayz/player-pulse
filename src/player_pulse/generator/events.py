@@ -54,6 +54,7 @@ LEVEL_DIFFICULTIES = ["easy", "normal", "hard", "expert"]
 DIFF_WEIGHTS = [0.30, 0.40, 0.20, 0.10]
 
 # 6-hour IAP blackout window (broken tracking simulation)
+# deliberately injected to test the validation layer — see docs/event_schema.md
 IAP_BLACKOUT_START = datetime(2026, 3, 14, 2, 0, 0, tzinfo=UTC)
 IAP_BLACKOUT_END = datetime(2026, 3, 14, 8, 0, 0, tzinfo=UTC)
 
