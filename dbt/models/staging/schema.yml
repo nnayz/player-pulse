@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_events
+    description: "Cleaned and deduplicated events from the raw layer"
+    columns:
+      - name: event_id
+        description: "Unique event identifier"
+        tests:
+          - unique
+          - not_null
+      - name: player_id
+        description: "Player identifier"
+        tests:
+          - not_null
+      - name: event_name
+        description: "Type of event"
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - player_registered
+                - session_start
+                - session_end
+                - level_started
+                - level_completed
+                - level_failed
+                - tutorial_step
+                - iap_initiated
+                - iap_completed
+                - iap_failed
+                - ad_watched
+                - friend_invited
+                - player_churned
+      - name: event_timestamp
+        description: "UTC timestamp of the event"
+        tests:
+          - not_null
+      - name: platform
+        description: "Player platform"
+        tests:
+          - accepted_values:
+              values: [ios, android, pc]
