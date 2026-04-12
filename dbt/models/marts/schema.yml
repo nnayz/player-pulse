@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: dim_players
+    description: "Player dimension table with lifetime stats and persona"
+    columns:
+      - name: player_id
+        tests:
+          - unique
+          - not_null
+      - name: persona
+        tests:
+          - accepted_values:
+              values: [whale, dolphin, minnow, f2p_engaged, f2p_casual, churner]
+      - name: total_spent
+        tests:
+          - not_null
+
+  - name: fct_sessions
+    description: "One row per game session"
+    columns:
+      - name: session_id
+        tests:
+          - unique
+          - not_null
+      - name: player_id
+        tests:
+          - not_null
+
+  - name: fct_purchases
+    description: "One row per completed IAP purchase"
+    columns:
+      - name: purchase_id
+        tests:
+          - unique
+          - not_null
+      - name: price_usd
+        tests:
+          - not_null
+
+  - name: mart_retention
+    description: "Pre-computed retention cohort metrics"
+    columns:
+      - name: retention_rate
+        description: "Percentage of cohort retained on day_number"
