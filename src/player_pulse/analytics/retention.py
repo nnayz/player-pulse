@@ -19,7 +19,8 @@ def get_retention_by_cohort(db_path=None) -> pd.DataFrame:
                 p.player_id,
                 DATE_TRUNC('day', p.registered_at) AS cohort_date,
                 DATE_TRUNC('day', s.session_date)  AS active_date,
-                DATEDIFF('day',
+                -- day_number=0 means same day as registration (D0 = baseline)
+        DATEDIFF('day',
                     DATE_TRUNC('day', p.registered_at),
                     DATE_TRUNC('day', s.session_date)
                 ) AS day_number
