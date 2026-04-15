@@ -66,7 +66,7 @@ def retention_heatmap(pivot_df: pd.DataFrame) -> None:
     st.plotly_chart(fig, use_container_width=True)
 
 
-def funnel_chart(df: pd.DataFrame, stage_col: str, value_col: str, title: str = "") -> None:
+def funnel_chart(df: pd.DataFrame, stage_col: str, value_col: str, title: str = "", color_sequence=None) -> None:
     fig = go.Figure(go.Funnel(
         y=df[stage_col].tolist(),
         x=df[value_col].tolist(),
