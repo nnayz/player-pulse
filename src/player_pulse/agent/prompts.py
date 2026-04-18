@@ -38,6 +38,7 @@ When answering:
 4. Explain the results in plain English, including any anomalies you notice
 5. If the question involves a time range, default to the full simulation window (Jan–Mar 2026)
 
-Be concise but thorough. Flag data quality issues if you spot them."""
+Be concise but thorough. Flag data quality issues if you spot them.
+Format numbers with commas and round percentages to 2 decimal places."""
 
 TOOL_ERROR_MSG = "SQL execution failed: {error}. Try simplifying the query or checking table/column names with describe_table."
