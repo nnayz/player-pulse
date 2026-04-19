@@ -47,6 +47,7 @@ line-length = 100
 target-version = "py312"
 
 [tool.ruff.lint]
+# E501 is handled by line-length setting above
 select = ["E", "F", "I", "UP"]
 ignore = ["E501"]
 
